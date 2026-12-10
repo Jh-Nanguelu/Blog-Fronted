@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  body {
+    min-height: 100vh;
+    color: #141413;
+    background-color: #f4f3ef;
+    background-image:
+      radial-gradient(64rem 42rem at 12% -6%, rgba(234, 88, 12, 0.13), transparent 62%),
+      radial-gradient(56rem 38rem at 88% 12%, rgba(245, 158, 11, 0.10), transparent 58%),
+      radial-gradient(48rem 40rem at 55% 96%, rgba(168, 162, 158, 0.16), transparent 62%),
+      linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    background-attachment: fixed;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark body {
+    color: #f5f5f4;
+    background-color: #0e0e0d;
+    background-image:
+      radial-gradient(64rem 42rem at 14% -6%, rgba(251, 146, 60, 0.14), transparent 62%),
+      radial-gradient(52rem 36rem at 88% 14%, rgba(234, 88, 12, 0.09), transparent 58%),
+      radial-gradient(50rem 40rem at 52% 98%, rgba(120, 113, 108, 0.12), transparent 64%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    background-attachment: fixed;
+  }
+}
+
+/* Superficies y Controles — Swiss Glass & Technical Craft */
+@layer components {
+  /* Lienzo principal translúcido con líneas arquitectónicas 1px */
+  .swiss-frame {
+    @apply border-stone-900/15 bg-white/45 backdrop-blur-md
+           shadow-[inset_0_1px_0_0_rgba(255,255,255,0.65)]
+           dark:border-white/10 dark:bg-[#171716]/50 dark:backdrop-blur-md
+           dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)];
+  }
+
+  /* Superficie glass elevada para tarjetas, paneles admin y formularios */
+  .swiss-surface {
+    @apply border border-stone-900/15 bg-white/60 backdrop-blur-xl
+           shadow-[inset_0_1px_0_0_rgba(255,255,255,0.8),0_10px_30px_-22px_rgba(20,20,19,0.22)]
+           transition-colors duration-150
+           dark:border-white/10 dark:bg-[#1B1B19]/65 dark:backdrop-blur-xl
+           dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07),0_14px_34px_-20px_rgba(0,0,0,0.7)];
+  }
+
+  /* Barra glass (navbar, sidebar, tiras de filtro, cabeceras sticky) */
+  .swiss-glass-bar {
+    @apply border-stone-900/15 bg-white/65 backdrop-blur-xl
+           shadow-[inset_0_1px_0_0_rgba(255,255,255,0.85)]
+           dark:border-white/10 dark:bg-[#141413]/70 dark:backdrop-blur-xl
+           dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)];
+  }
+
+  /* Sub-banda glass más sutil (barras de metadatos, pies, filtros secundarios) */
+  .swiss-glass-subtle {
+    @apply bg-white/50 backdrop-blur-md
+           dark:bg-white/[0.03] dark:backdrop-blur-md;
+  }
+
+  /* Hover de filas editoriales sobre vidrio */
+  .swiss-row-hover {
+    @apply transition-colors duration-150
+           hover:bg-white/75 dark:hover:bg-white/[0.05];
+  }
+
+  .swiss-rule {
+    @apply border-stone-900/15 dark:border-white/10;
+  }
+
+  .swiss-divide {
+    @apply divide-stone-900/15 dark:divide-white/10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-[#EA580C]/80
+           bg-[#EA580C]/90 px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-white
+           backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3)]
+           transition-all duration-150
+           hover:border-[#C2410C] hover:bg-[#C2410C]
+           focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40
+           disabled:cursor-not-allowed disabled:opacity-50
+           dark:border-[#FB923C]/80 dark:bg-[#FB923C]/90 dark:text-[#111110]
+           dark:hover:border-[#F97316] dark:hover:bg-[#F97316];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-stone-900/15
+           bg-white/60 px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-[#141413]
+           backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.75)]
+           transition-all duration-150
+           hover:border-[#EA580C] hover:bg-white/85 hover:text-[#EA580C]
+           focus:outline-none focus:ring-2 focus:ring-[#EA580C]/25
+           disabled:cursor-not-allowed disabled:opacity-50
+           dark:border-white/15 dark:bg-white/[0.05] dark:text-[#F5F5F4]
+           dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]
+           dark:hover:border-[#FB923C] dark:hover:bg-white/[0.09] dark:hover:text-[#FB923C];
+  }
+
+  .input-field {
+    @apply w-full rounded-md border border-stone-900/15 bg-white/65 px-3.5 py-2.5 text-sm text-[#141413]
+           placeholder-stone-500 backdrop-blur-md
+           shadow-[inset_0_1px_0_0_rgba(255,255,255,0.7)]
+           transition-colors duration-150
+           focus:border-[#EA580C] focus:bg-white/90 focus:outline-none focus:ring-1 focus:ring-[#EA580C]
+           dark:border-white/15 dark:bg-[#111110]/65 dark:text-[#F5F5F4] dark:placeholder-stone-500
+           dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]
+           dark:focus:border-[#FB923C] dark:focus:bg-[#111110]/85 dark:focus:ring-[#FB923C];
+  }
+
+  .editorial-kicker {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#EA580C] dark:text-[#FB923C];
+  }
+}
+
+/* Contenido enriquecido editorial (Artículos, Proyectos, Carrera y Editor TipTap) */
+.rich-prose {
+  @apply font-sans text-[15.5px] leading-relaxed text-[#292524] dark:text-[#D6D3D1];
+}
+
+.rich-prose h1 {
+  @apply mt-10 mb-4 font-display text-3xl font-bold tracking-tight text-[#141413] dark:text-[#F5F5F4];
+}
+
+.rich-prose h2 {
+  @apply mt-9 mb-3 border-b border-stone-900/10 pb-2 font-display text-2xl font-bold tracking-tight text-[#141413] dark:border-white/10 dark:text-[#F5F5F4];
+}
+
+.rich-prose h3 {
+  @apply mt-7 mb-2.5 font-display text-xl font-semibold tracking-tight text-[#141413] dark:text-[#F5F5F4];
+}
+
+.rich-prose p {
+  @apply my-4 leading-[1.8];
+}
+
+.rich-prose ul {
+  @apply my-4 list-disc pl-6 space-y-2;
+}
+
+.rich-prose ol {
+  @apply my-4 list-decimal pl-6 space-y-2;
+}
+
+.rich-prose li {
+  @apply leading-[1.75];
+}
+
+.rich-prose blockquote {
+  @apply my-6 border-l-2 border-[#EA580C] bg-white/60 px-5 py-3.5 text-[#57534E] italic backdrop-blur-md
+         dark:border-[#FB923C] dark:bg-white/[0.04] dark:text-[#A8A29E];
+}
+
+.rich-prose a {
+  @apply font-medium text-[#EA580C] underline decoration-[#EA580C]/40 underline-offset-4
+         hover:decoration-[#EA580C] dark:text-[#FB923C] dark:decoration-[#FB923C]/40;
+}
+
+.rich-prose img {
+  @apply my-6 max-h-[520px] rounded-md border border-stone-900/15 object-cover dark:border-white/10;
+}
+
+.rich-prose :not(pre) > code {
+  @apply rounded border border-stone-900/15 bg-white/75 px-1.5 py-0.5 font-mono text-[0.85em] text-[#C2410C]
+         dark:border-white/10 dark:bg-white/[0.06] dark:text-[#FB923C];
+}
+
+.rich-prose pre {
+  @apply my-6 overflow-x-auto border border-white/10 bg-[#141413]/90 p-4 font-mono text-[13px] leading-6 text-[#F5F5F4] backdrop-blur-md;
+}
+
+.rich-prose pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+
+/* TipTap Editor específico */
+.ProseMirror {
+  outline: none;
+  min-height: 280px;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  @apply text-stone-500 dark:text-stone-500;
+}
+
+/* Resaltado de sintaxis (Swiss Graphite & Terracotta code theme) */
+.hljs-comment,
+.hljs-quote {
+  color: #78716c;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #fb923c;
+  font-weight: 500;
+}
+
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp {
+  color: #a3e635;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id,
+.hljs-title.function_ {
+  color: #38bdf8;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable {
+  color: #facc15;
+}
+
+.hljs-type,
+.hljs-class .hljs-title,
+.hljs-built_in {
+  color: #f472b6;
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-property {
+  color: #fdba74;
+}
+
+.hljs-meta {
+  color: #a8a29e;
+}
